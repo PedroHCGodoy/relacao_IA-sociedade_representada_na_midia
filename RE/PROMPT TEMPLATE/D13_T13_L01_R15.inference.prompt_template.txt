@@ -1,0 +1,360 @@
+TAREFA
+Dado um TEXTO e uma LISTA DE ENTIDADES (com IDs):
+
+1) para cada entidade em LISTA DE ENTIDADES, identifique relações semânticas entre ela e outras entidades dentro do TEXTO;
+2) para cada par, classifique a relação usando UM dos rótulos da LISTA DE RÓTULOS.
+
+LISTA DE RÓTULOS
+[ident, vinculo_inst, incluido, inclui, sede_de, ocorre_em, autor_de, obra_de, relacao_familiar, local_nascimento_de, natural_de, propriedade_de, proprietario_de, produtor_de, produzido_por]
+
+DEFINIÇÃO DOS RÓTULOS
+ident
+Definição: Identidade/correferência estrita entre duas menções do mesmo referente. Use para nome completo, sigla, abreviação, acrónimo, tradução, reformulação nominal ou outra variante referencial da mesma entidade. As duas menções devem apontar para o mesmo ser, instituição, lugar, objeto ou conceito individualizado. 
+Exemplo: 
+Texto: O Banco Central Europeu, também conhecido como BCE, anunciou novas medidas.
+
+Entidades:
+[
+  {"id":"E1","text":"Banco Central Europeu"},
+  {"id":"E2","text":"BCE"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"ident"}
+]
+
+Contraste:
+- BCE -> Banco Central Europeu = ident
+- Doença de Chagas -> Carlos Chagas = relação de origem nominal, não ident
+
+
+vinculo_inst
+Definição: Vínculo institucional entre pessoa e organização. Direção: head -> tail. Use quando head é pessoa e tail é instituição, empresa, órgão, universidade, partido, clube ou outra organização com a qual mantém vínculo estável, formal, funcional ou afiliativo. É adequado para emprego, filiação, atuação institucional, pertença organizacional ou ligação continuada pessoa-organização. Não use para relações entre duas pessoas nem para simples participação em um acontecimento específico.
+Exemplo: 
+Texto: Maria trabalha na USP.
+
+Entidades:
+[
+  {"id":"E1","text":"Maria"},
+  {"id":"E2","text":"USP"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"vinculo_inst"}
+]
+
+Contraste:
+- Maria -> USP = vinculo_inst
+- Professor -> aluno = relação entre pessoas, não vinculo_inst
+- Atleta -> Olimpíada = participante_em se o foco for evento, não vínculo institucional
+
+
+incluido
+Definição: Inclusão/abrangência na direção inversa. Direção: head -> tail. Use quando head está contido em tail como membro, parte, subunidade, item ou componente de uma entidade mais ampla. A ideia central continua sendo inclusão estrutural, e não mera localização circunstancial. Este rótulo expressa a direção da parte para o todo, do elemento para o conjunto ou da unidade menor para a maior.
+Exemplo: 
+Texto: São Paulo é um estado do Brasil.
+
+Entidades:
+[
+  {"id":"E1","text":"São Paulo"},
+  {"id":"E2","text":"Brasil"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"incluido"}
+]
+
+Contraste:
+- São Paulo -> Brasil = incluido
+- Brasil -> São Paulo = inclui
+- Mona Lisa -> Louvre = localizado_em, não incluido
+
+
+inclui
+Definição: Inclusão/abrangência. Direção: head -> tail. Use quando head engloba, contém ou inclui tail como membro, parte, subunidade, item ou componente de uma entidade mais ampla. A ideia central é inclusão estrutural, taxonómica, administrativa ou composicional, e não mera proximidade ou localização espacial. Este rótulo expressa a direção do todo para a parte, do conjunto para o elemento ou da unidade maior para a menor.
+Exemplo: 
+Texto: O Brasil possui estados como São Paulo.
+
+Entidades:
+[
+  {"id":"E1","text":"Brasil"},
+  {"id":"E2","text":"São Paulo"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"inclui"}
+]
+
+Contraste:
+- Brasil -> São Paulo = inclui
+- São Paulo -> Brasil = incluido
+- Congresso -> Lisboa = ocorre_em, não inclui
+
+
+sede_de
+Definição: Leitura inversa de ocorre_em. Direção: head -> tail. Use quando head é local e tail é acontecimento, organização, abstração/estado ou outra entidade apresentada como ocorrendo, funcionando, realizando-se ou situando-se ali. É apropriado quando o local é descrito como sede, palco, lugar de realização ou espaço de ocorrência da outra entidade. Não use para meramente indicar que um local contém fisicamente um objeto concreto.
+Exemplo: 
+Texto: Lisboa é sede do congresso.
+
+Entidades:
+[
+  {"id":"E1","text":"Lisboa"},
+  {"id":"E2","text":"Congresso"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"sede_de"}
+]
+
+Contraste:
+- Lisboa -> Congresso = sede_de
+- Congresso -> Lisboa = ocorre_em
+- Louvre -> Mona Lisa = localizacao_de, não sede_de
+
+
+ocorre_em
+Definição: Ocorrência/localização contextual. Direção: head -> tail. Use quando head é acontecimento, organização, abstração/estado ou outra entidade interpretada no texto como ocorrendo, funcionando, acontecendo, realizando-se ou situando-se em tail, que é local. Para acontecimentos, a leitura típica é 'ocorre em'; para organizações e entidades menos concretas, pode se aproximar de 'atua em', 'funciona em' ou 'está sediada/localizada em', conforme a convenção histórica do HAREM. Não é a melhor escolha para objetos físicos ou obras tratadas apenas como coisas materialmente colocadas em um lugar.
+Exemplo: 
+Texto: O congresso ocorreu em Lisboa.
+
+Entidades:
+[
+  {"id":"E1","text":"Congresso"},
+  {"id":"E2","text":"Lisboa"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"ocorre_em"}
+]
+
+Contraste:
+- Congresso -> Lisboa = ocorre_em
+- Lisboa -> Congresso = sede_de
+- Mona Lisa -> Louvre = localizado_em, não ocorre_em
+
+
+autor_de
+Definição: Autoria intelectual ou promulgação. Direção: head -> tail. Use quando head é PESSOA ou ORGANIZACAO autoralmente responsável por tail, que deve ser OBRA. Para PESSOA, a leitura típica é autoria intelectual, criação ou escrita; para ORGANIZACAO, a documentação admite leitura próxima de promulgação, instituição autora ou responsável autoral pelo conteúdo. Não use para fabricação, produção técnica, realização, organização de evento ou execução material sem responsabilidade autoral.
+Exemplo: 
+Texto: Machado de Assis escreveu Dom Casmurro.
+
+Entidades:
+[
+  {"id":"E1","text":"Machado de Assis"},
+  {"id":"E2","text":"Dom Casmurro"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"autor_de"}
+]
+
+Contraste:
+- Machado de Assis -> Dom Casmurro = autor_de
+- Dom Casmurro -> Machado de Assis = obra_de
+- Produtora -> filme = produção/realização, não autor_de
+
+
+obra_de
+Definição: Leitura inversa de autor_de. Direção: head -> tail. Use quando head é OBRA e tail é a PESSOA ou ORGANIZACAO que a criou autoralmente, escreveu, concebeu ou promulgou em sentido autoral. A relação deve ser de autoria intelectual, e não apenas de produção, realização ou organização. Este rótulo é especialmente útil quando o texto focaliza a obra como ponto de partida da relação.
+Exemplo: 
+Texto: Dom Casmurro é uma obra de Machado de Assis.
+
+Entidades:
+[
+  {"id":"E1","text":"Dom Casmurro"},
+  {"id":"E2","text":"Machado de Assis"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"obra_de"}
+]
+
+Contraste:
+- Dom Casmurro -> Machado de Assis = obra_de
+- Machado de Assis -> Dom Casmurro = autor_de
+- Festival -> produtora = produzido_por, não obra_de
+
+
+relacao_familiar
+Definição: Relação genérica de parentesco ou vínculo familiar entre pessoas. Use para laços como pai, mãe, filho, irmã, marido, esposa, sobrinho ou outro parentesco/vínculo familiar explicitado ou fortemente indicado. Não use para vínculos apenas sociais, institucionais, profissionais ou colaborativos.
+Exemplo: 
+Texto: João é pai de Pedro.
+
+Entidades:
+[
+  {"id":"E1","text":"João"},
+  {"id":"E2","text":"Pedro"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"relacao_familiar"}
+]
+
+Contraste:
+- João -> Pedro = relacao_familiar
+- Professor -> aluno = relacao_profissional, não relacao_familiar
+
+
+local_nascimento_de
+Definição: Leitura inversa de natural_de. Direção: head -> tail. Use quando head é o local e tail é a pessoa nascida ali. A relação expressa o lugar de nascimento da pessoa, e não o local em que ela mora, trabalha, atua ou morreu.
+Exemplo: 
+Texto: Três Corações foi a cidade onde nasceu Pelé.
+
+Entidades:
+[
+  {"id":"E1","text":"Três Corações"},
+  {"id":"E2","text":"Pelé"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"local_nascimento_de"}
+]
+
+Contraste:
+- Três Corações -> Pelé = local_nascimento_de
+- Campinas -> João = residencia_de se o texto falar de residência, não local_nascimento_de
+
+
+natural_de
+Definição: PESSOA -> local de nascimento. Use quando tail é o lugar onde a pessoa nasceu ou de que é natural no sentido biográfico/originário. Não use para local de residência, atuação, trabalho ou simples presença. Este rótulo expressa origem natal, não permanência atual.
+Exemplo: 
+Texto: Pelé nasceu em Três Corações.
+
+Entidades:
+[
+  {"id":"E1","text":"Pelé"},
+  {"id":"E2","text":"Três Corações"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"natural_de"}
+]
+
+Contraste:
+- Pelé -> Três Corações = natural_de
+- Três Corações -> Pelé = local_nascimento_de
+- João -> Campinas = residente_de se o texto falar de moradia, não natural_de
+
+
+propriedade_de
+Definição: Leitura inversa de proprietario_de. Direção: head -> tail. Use quando head é o bem, produto, ativo ou entidade possuída e tail é o proprietário, possuidor ou controlador. O foco continua sendo posse ou propriedade, e não fabricação, autoria ou vínculo institucional.
+Exemplo: 
+Texto: O Corolla é propriedade da Toyota.
+
+Entidades:
+[
+  {"id":"E1","text":"Corolla"},
+  {"id":"E2","text":"Toyota"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"propriedade_de"}
+]
+
+Contraste:
+- Corolla -> Toyota = propriedade_de
+- Festival -> produtora = produzido_por, não propriedade_de
+
+
+proprietario_de
+Definição: Propriedade/posse. Direção: head -> tail. Use quando head é quem possui, detém, controla ou é dono de tail. O foco é posse ou propriedade, jurídica ou factual, e não autoria, produção, filiação institucional ou participação. É apropriado quando o texto sugere domínio patrimonial ou pertença de um bem, produto, ativo ou entidade a alguém.
+Exemplo: 
+Texto: A Toyota é proprietária do Corolla.
+
+Entidades:
+[
+  {"id":"E1","text":"Toyota"},
+  {"id":"E2","text":"Corolla"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"proprietario_de"}
+]
+
+Contraste:
+- Toyota -> Corolla = proprietario_de
+- Toyota -> Corolla = autor_de/produtor_de só se o texto enfatizar autoria ou produção, não posse
+
+
+produtor_de
+Definição: Produção, realização, organização, desenvolvimento ou fabrico. Direção: head -> tail. Use quando head é PESSOA ou ORGANIZACAO que produziu, realizou, organizou, desenvolveu, fabricou ou promoveu tail. A relação aqui é de execução, produção ou responsabilidade de realização, e não necessariamente de autoria intelectual. É mais adequada do que autor_de quando o vínculo descrito é produtivo, técnico, operacional, industrial ou organizacional.
+Exemplo: 
+Texto: A produtora realizou o festival.
+
+Entidades:
+[
+  {"id":"E1","text":"Produtora"},
+  {"id":"E2","text":"Festival"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"produtor_de"}
+]
+
+Contraste:
+- Produtora -> Festival = produtor_de
+- Autor -> livro = autoria intelectual, não produtor_de
+- Machado de Assis -> Dom Casmurro = autor_de, não produtor_de
+
+
+produzido_por
+Definição: Leitura inversa de produtor_de. Direção: head -> tail. Use quando head é obra, acontecimento, produto, artefacto ou resultado e tail é quem o produziu, realizou, organizou, desenvolveu, fabricou ou promoveu. A relação aponta para o agente produtor/realizador, e não para o autor intelectual, salvo se o texto estiver claramente falando em produção e não em autoria.
+Exemplo: 
+Texto: O festival foi produzido pela produtora.
+
+Entidades:
+[
+  {"id":"E1","text":"Festival"},
+  {"id":"E2","text":"Produtora"}
+]
+
+Relações:
+[
+  {"head_id":"E1","tail_id":"E2","label":"produzido_por"}
+]
+
+Contraste:
+- Festival -> Produtora = produzido_por
+- Produtora -> Festival = produtor_de
+- Dom Casmurro -> Machado de Assis = obra_de, não produzido_por
+
+SAÍDA ESPERADA
+Uma LISTA JSON. Exemplo:
+
+[
+  {"head_id":"E1","tail_id":"E2","label":"ident"},
+  {"head_id":"E3","tail_id":"E4","label":"ocorre_em"}
+]
+
+Se não houver nenhuma relação, retorne:
+
+[]
+
+DOCUMENTO
+DOCID: __DOCID__
+
+TEXTO:
+__TEXT__
+
+LISTA DE ENTIDADES
+[
+  {
+    "em_id": "__EMID__",
+    "mention_text": "__MENTION__",
+    "categoria": "__CATEG__"
+  }
+]
