@@ -1,0 +1,46 @@
+{
+  "schema": "gds-network-projections-1",
+  "version": "1.0.0",
+  "network_snapshot_sha256": "a9d50a8d507d3d37db976413b7989c0ee5dd6e3f02f1194a2e6b33ea59d86639",
+  "code_sha256": "e0f02bc1aae7c26286b875409374afa9c7613a52e96d0f330642001125613ee3",
+  "policies": {
+    "directed": "preserve_typed_parallel_edges",
+    "structural": "one_unit_edge_per_unordered_pair",
+    "community": "sum_record_weights_per_unordered_pair",
+    "news_support": "union_of_news_ids"
+  },
+  "inputs_sha256": {
+    "dados\\processados\\redes\\instancias\\a9d50a8d507d3d37db97\\arestas.csv.gz": "408e06dc6dc27f2f9d932f9a94d474717ffa27b6f5b38588b86210ef42930fab",
+    "dados\\processados\\redes\\instancias\\a9d50a8d507d3d37db97\\arestas_noticias.csv.gz": "15f7f0db1b2728b74dfe8bc9f5f4ba1dc4604a0a84268a6d9bbcb06dcec415bf",
+    "dados\\processados\\redes\\instancias\\a9d50a8d507d3d37db97\\nos.csv.gz": "f06246549fc5d3d04b8debb683db9597022a13189a7a2f1b0bccac573aaa70e7"
+  },
+  "snapshot_sha256": "2d0c6a36c2bd2e5a228a526276031cb0e77e152999c56147d99202b8dac9da35",
+  "graph_names": {
+    "directed": "newsai_a9d50a8d507d3d37db97_directed_2d0c6a36",
+    "structural": "newsai_a9d50a8d507d3d37db97_structural_2d0c6a36",
+    "community": "newsai_a9d50a8d507d3d37db97_community_2d0c6a36"
+  },
+  "summary": {
+    "nodes": 63187,
+    "typed_directed_edges": 132257,
+    "distinct_directed_pairs": 126171,
+    "undirected_pairs": 92319,
+    "record_weight_sum": 273245,
+    "expected_gds_relationships": {
+      "directed": 132257,
+      "structural": 184638,
+      "community": 184638
+    },
+    "expected_gds_weight_sums": {
+      "directed": 273245,
+      "structural": 184638,
+      "community": 546490
+    }
+  },
+  "created_at_utc": "2026-11-26T19:16:39.673534+00:00",
+  "outputs_sha256": {
+    "ponderada_nao_dirigida.csv.gz": "5919fcdc8f6dc056bf5d933eeebfc26d06b6a5cb502ce1fe411a780ccca72967",
+    "simples_nao_dirigida.csv.gz": "31b27bcca01f561ea87a4bef81f4e1897c3d532760db1443a5d4895637f860f2",
+    "vinculos_arestas_projecoes.csv.gz": "d0cca179ca4e16cf730137514824bc19e62d597c81291fb809162e62335b205f"
+  }
+}

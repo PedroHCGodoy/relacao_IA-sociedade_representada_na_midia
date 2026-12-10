@@ -1,0 +1,63 @@
+{
+  "schema": "semantic-network-1",
+  "version": "2.0.0",
+  "entity_snapshot_sha256": "cf3ff8313ec37fc503a7541af01725c5a760d120ae09e2d7ceafdd2dea49ed82",
+  "configuration_sha256": "1c7b4eb1914f0bb3e65df48708d614689038fa126cc5e5078f5a52447feac18b",
+  "re_snapshot_sha256": "d31b8be72977eace5be9696cf030c85b3310184c34456e7f3d5ecf1b48ba78bb",
+  "inputs_sha256": {
+    "dados\\processados\\curadoria_corpus\\ea5a932692b814df7b32\\dados\\processados\\noticias_preparadas.csv": "111662fd193c3b876a7232bf4628425011b82686411104dd938bc3c359f66420",
+    "dados\\processados\\curadoria_corpus\\ea5a932692b814df7b32\\re\\cobertura_documental.csv": "f0c1d3a9f8c12e212005929ebd01f1889973fe778ab5a2772ca4d4117660779c"
+  },
+  "years": null,
+  "sources": null,
+  "excluded_source_names": [
+    "CNN Brasil",
+    "Folha de S. Paulo",
+    "Folha de S.Paulo",
+    "G1"
+  ],
+  "weight_definition": "relation_record_count",
+  "node_universe": "endpoints_of_used_relations",
+  "code_sha256": "b514de09d4d88fc256266808a3cfb11c14b5eb2c7e38aa40e9cbaec548078da4",
+  "snapshot_sha256": "a9d50a8d507d3d37db976413b7989c0ee5dd6e3f02f1194a2e6b33ea59d86639",
+  "summary": {
+    "input_relations": 645939,
+    "used_relations": 273245,
+    "excluded_relations": 372694,
+    "exclusive_exclusion_reasons": {
+      "IDENTITY": 367927,
+      "CORPUS_SOURCE": 4427,
+      "SELF_LOOP": 340
+    },
+    "nodes": 63187,
+    "edges": 132257,
+    "weight_sum": 273245,
+    "support_news": 16161,
+    "selected_news": 23428,
+    "excluded_source_groups": 3,
+    "directed": true,
+    "multirelational": true,
+    "self_loops": 0,
+    "identity_edges": 0,
+    "api_calls": 0,
+    "inferred_relations_added": 0
+  },
+  "created_at_utc": "2026-11-26T18:59:23.942741+00:00",
+  "elapsed_s": 76.471,
+  "outputs_sha256": {
+    "arestas.csv.gz": "408e06dc6dc27f2f9d932f9a94d474717ffa27b6f5b38588b86210ef42930fab",
+    "arestas_noticias.csv.gz": "15f7f0db1b2728b74dfe8bc9f5f4ba1dc4604a0a84268a6d9bbcb06dcec415bf",
+    "cobertura_por_ano_fonte.csv": "40eaee58862ba00f79518c8388477f97204dab7ae054cdda1b4474988c21c142",
+    "distribuicoes_arestas.csv.gz": "92a0172a5d6ea383a9dc58bffa2087fd6e90eb28ca60352ad5bc0962bc2f6ad2",
+    "distribuicoes_nos.csv.gz": "4992acf517da14cca0836fb6b90a42918d299a9977e0a86a48d20b74b0e10f00",
+    "evidencias_relacoes.csv.gz": "04a9cc844974ce97a4d45bb9ebc28b54cc808d940f5ad665c0b6fa3e8a9507cc",
+    "grupos_fontes_excluidos.csv": "c202094103e25585e1a25e78433f6514959f480754d3ed31888557227be3129f",
+    "LEIA_ME.txt": "20de889166886419eeb9e4330e201060043f58c4493dde744f431732aaf6865b",
+    "nos.csv.gz": "f06246549fc5d3d04b8debb683db9597022a13189a7a2f1b0bccac573aaa70e7",
+    "nos_noticias.csv.gz": "23967e4302b29067ec2776e78864cab685a7b64571917831f6de1089da3042a7",
+    "noticias.csv.gz": "83878b88dd78f94d792252ab4f550fd3c6ea1b15f8c87ae539e9722da6b19878",
+    "qualidade_nos.csv.gz": "c8122ec146e30d85e5141e619138ff0846d002584630e5d75be4637bdc5b6eb6",
+    "relacoes_excluidas.csv.gz": "b08ec49f134e4296175b7a3f4fc251f14d7be8382ea8f0abcdc56d1bca066f5f",
+    "variantes_entidades.csv.gz": "b310b9f34c2a964de8ef60fbcd186920f035e2e2e43520ccd22fee74f9bdf9ab"
+  }
+}
